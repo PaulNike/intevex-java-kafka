@@ -1,0 +1,36 @@
+### Prácticas de la sesión 5. Levanta el servicio con el perfil practica:
+###   mvn spring-boot:run -Dspring-boot.run.profiles=practica
+
+############ 1. Con y sin manejo de errores ############
+
+### Excepción que el handler NO conoce → 500 genérico
+GET http://localhost:8081/practica/errores/no-manejado
+
+### Excepción del dominio que el handler SÍ conoce → 404 ProblemDetail
+GET http://localhost:8081/practica/errores/manejado
+
+############ 2. @Valid paso a paso ############
+
+### Sin @Valid → 200 aunque el nombre esté vacío y el precio sea negativo
+POST http://localhost:8081/practica/validacion/sin-valid
+Content-Type: application/json
+
+{ "sku": "PD-005", "name": "", "price": -10, "stock": 1 }
+
+### Con @Valid → 400 con la lista de errores
+POST http://localhost:8081/practica/validacion/con-valid
+Content-Type: application/json
+
+{ "sku": "PD-005", "name": "", "price": -10, "stock": 1 }
+
+### Lista SIN @Valid en los ítems → 200 aunque la cantidad sea 0
+POST http://localhost:8081/practica/validacion/lista-sin-valid-interno
+Content-Type: application/json
+
+{ "items": [ { "sku": "", "quantity": 0 } ] }
+
+### Lista CON @Valid en los ítems → 400 con items[0].sku e items[0].quantity
+POST http://localhost:8081/practica/validacion/lista-con-valid-interno
+Content-Type: application/json
+
+{ "customerId": "C-1", "items": [ { "sku": "", "quantity": 0 } ] }

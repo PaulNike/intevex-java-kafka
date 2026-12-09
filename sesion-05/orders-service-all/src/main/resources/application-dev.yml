@@ -1,0 +1,6 @@
+# Perfil "dev": se activa con  --spring.profiles.active=dev
+# Solo cambia lo que necesitamos al desarrollar; el resto viene de application.yml.
+
+logging:
+  level:
+    pe.intevex.orders: DEBUG

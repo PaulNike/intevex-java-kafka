@@ -1,0 +1,2 @@
+# Perfil "practica": activa los controllers del paquete pe.intevex.orders.practica
+#   mvn spring-boot:run -Dspring-boot.run.profiles=practica
