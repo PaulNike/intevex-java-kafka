@@ -1,0 +1,32 @@
+# Configuración del servicio de pedidos
+
+spring:
+  application:
+    name: orders-service
+
+server:
+  port: 8081
+
+# Propiedades propias del servicio (las leemos con @Value)
+orders:
+  catalog:
+    file: productos.csv
+
+# Actuator: qué endpoints de operación exponemos por HTTP
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: orders-service
+    description: API de pedidos · Java y Microservicios con Kafka
+    version: 1.0.0

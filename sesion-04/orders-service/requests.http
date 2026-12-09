@@ -1,0 +1,17 @@
+### Archivo de pruebas para el HTTP Client de IntelliJ (clic en ▶ junto a cada petición)
+### Primero levanta el servicio: mvn spring-boot:run
+
+### Todos los productos
+GET http://localhost:8081/products
+
+### Un producto por SKU
+GET http://localhost:8081/products/KB-001
+
+### SKU que no existe → 404
+GET http://localhost:8081/products/XX-999
+
+### Salud del servicio
+GET http://localhost:8081/actuator/health
+
+### Información del servicio
+GET http://localhost:8081/actuator/info
